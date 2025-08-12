@@ -1,0 +1,161 @@
+/* Base & theme */
+:root{
+  --bg-1: #0b1220;
+  --bg-2: #0f2430;
+  --card-bg: rgba(255,255,255,0.03);
+  --glass: rgba(255,255,255,0.05);
+  --accent: linear-gradient(90deg,#00F5D4,#00BFF9,#9B5DE5);
+  --muted: #aab3be;
+}
+
+/* Page */
+html,body{
+  height:100%;
+  background: linear-gradient(180deg,var(--bg-1), var(--bg-2));
+  color: #e9f0f7;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+  scroll-behavior: smooth;
+  padding-top: 76px; /* navbar offset */
+}
+
+/* NAVBAR glass */
+.glass-nav{
+  background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(255,255,255,0.02));
+  backdrop-filter: blur(8px) saturate(1.1);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+/* HERO */
+.hero{
+  background-image: radial-gradient( circle at 10% 20%, rgba(0,245,212,0.04), transparent 10%),
+                    radial-gradient( circle at 90% 80%, rgba(155,93,229,0.03), transparent 12%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.text-gradient{
+  background: var(--accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display:inline-block;
+  background-size: 200% 200%;
+  animation: slideGradient 6s linear infinite;
+}
+@keyframes slideGradient {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Section style */
+.section-title{
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:1rem;
+  color:#fff;
+  position: relative;
+}
+.section-bg{
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  border-top: 1px solid rgba(255,255,255,0.02);
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+
+/* -----------------------------
+   Objective section (FORCE WHITE)
+   -----------------------------
+   This rule uses high specificity + !important to override
+   Bootstrap .text-muted, inline inheritance and theme JS.
+*/
+#objective,
+#objective h2,
+#objective .section-title,
+#objective p,
+#objective .lead,
+#objective .text-muted,
+#objective * {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+/* (Optional) add a tiny padding for visual separation */
+#objective .container {
+  padding: 6px 12px;
+}
+
+/* Timeline / Education */
+.timeline{
+  display:flex;
+  flex-direction:column;
+  gap:1.1rem;
+}
+.timeline-item{
+  display:flex;
+  gap:1rem;
+  align-items:flex-start;
+  padding:1rem;
+  background: var(--card-bg);
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+.timeline-left{
+  min-width:210px;
+  font-weight:600;
+}
+.timeline-right{
+  flex:1;
+  color:var(--muted);
+}
+
+/* Skill cards */
+.skill-card{
+  background: var(--card-bg);
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.03);
+  color: #eaf2f9;
+}
+
+/* Project card */
+.project-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius:12px;
+  box-shadow: 0 6px 24px rgba(10,15,25,0.6);
+}
+
+/* Links */
+.project-link, .contact-list a {
+  color: #bfefff;
+  font-weight:600;
+  text-decoration: none;
+}
+.project-link:hover, .contact-list a:hover {
+  color: #00e0b8;
+  text-decoration: underline;
+}
+
+/* Footer */
+footer{
+  border-top:1px solid rgba(255,255,255,0.02);
+  margin-top:2rem;
+}
+
+/* Theme toggle */
+.theme-toggle{
+  position: fixed;
+  right: 18px;
+  top: 86px;
+  z-index: 1200;
+  background: var(--glass);
+  color: #eaf2f9;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+/* Responsive tweaks */
+@media (max-width: 767px){
+  .timeline-left{min-width:140px;}
+  .theme-toggle{ top: 76px; right: 12px; padding:6px 8px;}
+}
